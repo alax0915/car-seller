@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeMotors | Premium Cars</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f1b2d;
+            --secondary: #1e3a5f;
+            --accent: #ff4d29;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        .logo-text span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .search-btn, .login-btn {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 18px;
+            margin-left: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover, .login-btn:hover {
+            color: var(--accent);
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-left: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background-color: #e04424;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 27, 45, 0.8), rgba(15, 27, 45, 0.8)), url('https://images.unsplash.com/photo-1537005081207-04f90e3ba640?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1674&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #e04424;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Featured Cars */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .car-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .car-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .car-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .car-card:hover .car-image img {
+            transform: scale(1.1);
+        }
+
+        .car-details {
+            padding: 20px;
+        }
+
+        .car-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .car-price {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .car-specs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .spec {
+            display: flex;
+            align-items: center;
+            color: var(--gray);
+        }
+
+        .spec i {
+            margin-right: 5px;
+            color: var(--secondary);
+        }
+
+        .car-button {
+            display: block;
+            text-align: center;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .car-button:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--primary);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .service-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin: 0 20px;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .testimonial-role {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                color: white;
+                font-size: 24px;
+                background: none;
+                border: none;
+                cursor: pointer;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .hero {
+                height: auto;
+                padding: 120px 0 80px;
+            }
+            
+            .car-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">Luxe<span>Motors</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Inventory</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+                <button class="login-btn"><i class="fas fa-user"></i></button>
+                <button class="cta-button">Sell Your Car</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Find Your Dream Car With Ease</h1>
+            <p>Discover the perfect vehicle from our premium collection of luxury and performance cars</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Browse Inventory</a>
+                <a href="#" class="btn btn-secondary">Book a Test Drive</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section class="container">
+        <div class="section-title">
+            <h2>Featured Vehicles</h2>
+        </div>
+        <div class="cars-grid">
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="BMW M4">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">BMW M4 Competition</h3>
+                    <div class="car-price">$79,999</div>
+                    <div class="car-specs">
+                        <div class="spec"><i class="fas fa-calendar-alt"></i> 2023</div>
+                        <div class="spec"><i class="fas fa-tachometer-alt"></i> 12,500 mi</div>
+                        <div class="spec"><i class="fas fa-gas-pump"></i> Petrol</div>
+                    </div>
+                    <a href="#" class="car-button">View Details</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="data:image/webp;base64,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" alt="Mercedes Benz">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">Mercedes-Benz S-Class</h3>
+                    <div class="car-price">$94,800</div>
+                    <div class="car-specs">
+                        <div class="spec"><i class="fas fa-calendar-alt"></i> 2022</div>
+                        <div class="spec"><i class="fas fa-tachometer-alt"></i> 8,200 mi</div>
+                        <div class="spec"><i class="fas fa-gas-pump"></i> Hybrid</div>
+                    </div>
+                    <a href="#" class="car-button">View Details</a>
+                </div>
+            </div>
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Audi RS7">
+                </div>
+                <div class="car-details">
+                    <h3 class="car-title">Audi RS7 Sportback</h3>
+                    <div class="car-price">$119,500</div>
+                    <div class="car-specs">
+                        <div class="spec"><i class="fas fa-calendar-alt"></i> 2023</div>
+                        <div class="spec"><i class="fas fa-tachometer-alt"></i> 5,100 mi</div>
+                        <div class="spec"><i class="fas fa-gas-pump"></i> Petrol</div>
+                    </div>
+                    <a href="#" class="car-button">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Our Premium Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="service-title">Car Financing</h3>
+                    <p>Flexible financing options tailored to your budget and needs.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="service-title">Vehicle Service</h3>
+                    <p>Professional maintenance and repair services by certified technicians.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <h3 class="service-title">Trade-In</h3>
+                    <p>Get the best value for your current vehicle when upgrading.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="service-title">Extended Warranty</h3>
+                    <p>Comprehensive protection plans for your peace of mind.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <p class="testimonial-text">"LuxeMotors made buying my dream car an absolute pleasure. Their professionalism and attention to detail are unmatched. I couldn't be happier with my new Porsche!"</p>
+                    <div class="testimonial-author">Michael Johnson</div>
+                    <div class="testimonial-role">Porsche 911 Owner</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LuxeMotors</h3>
+                    <p>Your premier destination for luxury and performance vehicles. We offer the finest selection of premium cars with exceptional service.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Inventory</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Miami, FL</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@luxemotors.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 9AM - 7PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 LuxeMotors. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Header background change on scroll
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(15, 27, 45, 0.95)';
+                    header.style.backdropFilter = 'blur(10px)';
+                } else {
+                    header.style.background = 'var(--primary)';
+                    header.style.backdropFilter = 'none';
+                }
+            });
+
+            // Testimonial rotation (simplified)
+            const testimonials = [
+                {
+                    text: '"LuxeMotors made buying my dream car an absolute pleasure. Their professionalism and attention to detail are unmatched. I couldn\'t be happier with my new Porsche!"',
+                    author: "Michael Johnson",
+                    role: "Porsche 911 Owner"
+                },
+                {
+                    text: '"The team at LuxeMotors found me the perfect Mercedes-Benz. Their knowledge of luxury vehicles is impressive and they made the entire process seamless."',
+                    author: "Sarah Williams",
+                    role: "Mercedes-Benz Owner"
+                },
+                {
+                    text: '"I\'ve purchased three cars from LuxeMotors over the years. Their service is consistently exceptional, and they always have the best selection of high-end vehicles."',
+                    author: "Robert Chen",
+                    role: "BMW M8 Owner"
+                }
+            ];
+
+            let currentTestimonial = 0;
+            const testimonialElement = document.querySelector('.testimonial');
+            
+            function rotateTestimonials() {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                const testimonial = testimonials[currentTestimonial];
+                
+                testimonialElement.style.opacity = 0;
+                
+                setTimeout(() => {
+                    testimonialElement.innerHTML = `
+                        <p class="testimonial-text">${testimonial.text}</p>
+                        <div class="testimonial-author">${testimonial.author}</div>
+                        <div class="testimonial-role">${testimonial.role}</div>
+                    `;
+                    testimonialElement.style.opacity = 1;
+                }, 500);
+            }
+            
+            // Rotate testimonials every 5 seconds
+            setInterval(rotateTestimonials, 5000);
+            
+            // Animate elements on scroll
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.car-card, .service-card');
+                
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    
+                    // If element is in viewport
+                    if(position.top < window.innerHeight - 100) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Initialize elements for animation
+            const cards = document.querySelectorAll('.car-card, .service-card');
+            cards.forEach(card => {
+                card.style.opacity = 0;
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+            // Trigger once on load
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
